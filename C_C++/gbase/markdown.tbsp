@@ -1,0 +1,25 @@
+%top{
+
+}
+%%
+
+enter document {
+    puts("import QtQuick 2.15");
+    puts("import QtQuick.Controls 2.15");
+    puts("");
+    puts("Rectangle {");
+    puts("  ");
+    puts("    visible: true");
+    puts("    width: 640");
+    puts("    height: 480");
+}
+
+enter inline {
+    puts();
+}
+
+leave document {
+    puts("}");
+}
+
+%%
