@@ -1,0 +1,65 @@
+YYY:
+    https://en.wikipedia.org/wiki/Trie
+    https://en.wikipedia.org/wiki/Radix_tree
+
+DSL for generation a trie from compile time available strings.
+You know how vim and github has prefix aliasing for options? Yeah, for that.
+{
+    <string> [option]+
+}
+Strings must be quoted if theres an option.
+Options:
+    GUARANTEE <prefix>
+        on resolve conflicts, return this entry if it maches atleast <prefix>
+    VALUE <value>
+        if one entry has a VALUE, all must
+        makes the lookup return an int (token)
+        if the value is an identifier, the user must define it,
+        could be a literal, it is not checked
+    ENUM [from]
+        like value, but the generator defines the value
+        guaranteed to be implemented like a C enum
+        an identifier is auto created for the value
+{
+    // input
+    function
+    variable
+    value
+    // generates a static data structure that can be queried
+    const char * s;
+    #include "mytrie.h"
+    s = trie_lookup("f");   // returns "function"
+    s = trie_lookup("v");   // cannot be resolved, null
+    s = trie_lookup("val"); // returns "value"
+    // ------
+    // input
+    "function"
+    "variable" GUARANTEE v
+    "value"
+    //
+    s = trie_lookup("v");   // returns "value" due to the guarantee
+    // -------
+    "function" ENUM 256
+    "variable" ENUM
+    "value" VALUE 'v'
+    // 
+    int t = trie_lookup("var"); // 257; "#define TRIE_VARIABLE 257" has been issued to use in comperasions
+}
+
+---
+
+/* -- Retrospective comment
+ *
+ * I came up with this when working on a highlighter.
+ * Vim supports short-hands and I wanted to implement the subset of Vimlang
+ *  relevant for highlighting.
+ *
+ * Things that have changed:
+ *   + AI can quickly and reliably convert between formats
+ *   + I dont actualy like short-hands, they are complex and confusing for little benefit,
+ *      especially in scripting
+ *   + My highlighter arch has completed
+ *
+ * Consequently I won't be implementing this, because I don't need it for anything,
+ *  even tho it was technically a fine idea.
+ */
